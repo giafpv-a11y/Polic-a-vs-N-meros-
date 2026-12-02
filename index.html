@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLICÍA VS. NÚMEROS - Videojuego Educativo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- PANTALLA 1: INICIO -->
+    <section id="pantalla-inicio" class="pantalla activa">
+        <div class="tarjeta-principal">
+            <!-- Ilustración SVG decorativa del juego -->
+            <div class="logo-contenedor">
+                <svg viewBox="0 0 220 110" class="logo-svg" aria-hidden="true">
+                    <!-- Banco estilizado -->
+                    <rect x="15" y="42" width="70" height="58" rx="4" fill="#d9e2ec" stroke="#1e293b" stroke-width="3"/>
+                    <polygon points="10,42 50,15 90,42" fill="#f59e0b" stroke="#1e293b" stroke-width="3"/>
+                    <rect x="24" y="52" width="10" height="48" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="45" y="52" width="10" height="48" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="66" y="52" width="10" height="48" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                    <text x="50" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">BANCO</text>
+                    
+                    <!-- Placa policial central -->
+                    <polygon points="110,18 134,28 130,62 110,78 90,62 86,28" fill="#2563eb" stroke="#fbbf24" stroke-width="4"/>
+                    <circle cx="110" cy="46" r="11" fill="#fbbf24"/>
+                    <text x="110" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">#</text>
+
+                    <!-- Ladrón disfrazado con antifaz y número -->
+                    <circle cx="168" cy="58" r="24" fill="#fde68a" stroke="#1e293b" stroke-width="3"/>
+                    <rect x="146" y="48" width="44" height="13" rx="6" fill="#1e293b"/>
+                    <circle cx="158" cy="54" r="3.5" fill="#ffffff"/>
+                    <circle cx="178" cy="54" r="3.5" fill="#ffffff"/>
+                    <rect x="148" y="84" width="40" height="20" rx="5" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>
+                    <text x="168" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">7, 12, 5</text>
+                </svg>
+            </div>
+
+            <h1 class="titulo-juego">POLICÍA <span>VS.</span> NÚMEROS</h1>
+            <p class="subtitulo-juego">
+                ¡Protege la bóveda del banco! Identifica y captura a los ladrones infiltrados según la categoría matemática de cada misión antes de que crucen la puerta.
+            </p>
+
+            <div class="record-badge">
+                🏆 Récord Personal: <strong id="record-inicio">0</strong> pts
+            </div>
+
+            <div class="botones-inicio">
+                <button id="btn-jugar" class="btn btn-primario">▶ JUGAR</button>
+                <button id="btn-instrucciones" class="btn btn-secundario">📘 INSTRUCCIONES Y GUÍA</button>
+            </div>
+
+            <footer class="creditos">
+                Proyecto Escolar de Programación Web • Desarrollado con HTML5, CSS3 y JavaScript Puro
+            </footer>
+        </div>
+    </section>
+
+    <!-- MODAL DE INSTRUCCIONES Y DEFINICIONES MATEMÁTICAS -->
+    <div id="modal-instrucciones" class="modal oculto" role="dialog" aria-modal="true">
+        <div class="modal-contenido">
+            <div class="modal-cabecera">
+                <h2>📘 Guía del Oficial Matemático</h2>
+                <button id="btn-cerrar-instrucciones" class="btn-cerrar" title="Cerrar">✖</button>
+            </div>
+            <div class="modal-cuerpo">
+                <div class="bloque-reglas">
+                    <h3>🎮 Controles y Reglas</h3>
+                    <ul>
+                        <li><strong>Moverse entre carriles:</strong> Usa las teclas <kbd>⬆ Flecha Arriba</kbd> y <kbd>⬇ Flecha Abajo</kbd> (o los botones táctiles en pantalla).</li>
+                        <li><strong>Objetivo:</strong> Toca físicamente a los ciudadanos cuyo número cumpla la <strong>Misión Activa</strong>.</li>
+                        <li><strong>Aciertos (+1 pt):</strong> Descubres al ladrón disfrazado y lo arrestas.</li>
+                        <li><strong>Error (-1 vida):</strong> Detener a un ciudadano inocente cuesta una vida.</li>
+                        <li><strong>Escape (-1 vida y -2 pts):</strong> Si un número objetivo entra al banco, pierdes una vida y dos puntos.</li>
+                        <li><strong>Duración:</strong> 3 minutos efectivos divididos en 9 misiones aleatorias de 20 segundos y 3 fases (Mañana, Tarde y Noche).</li>
+                    </ul>
+                </div>
+
+                <h3>🔢 Diccionario de Categorías Matemáticas</h3>
+                <div class="grid-categorias">
+                    <div class="cat-item"><strong>1. Naturales:</strong> Enteros positivos para contar: 1, 2, 3, 4... (No incluye el 0 ni negativos).</div>
+                    <div class="cat-item"><strong>2. Pares:</strong> Enteros divisibles entre 2 (terminan en 0, 2, 4, 6, 8; incluye el 0 y pares negativos).</div>
+                    <div class="cat-item"><strong>3. Impares:</strong> Enteros que no son divisibles entre 2 (ej. -3, 1, 5, 7, 11).</div>
+                    <div class="cat-item"><strong>4. Múltiplos de 3:</strong> Enteros divisibles exactamente entre 3 (ej. -6, 0, 3, 6, 9, 12).</div>
+                    <div class="cat-item"><strong>5. Múltiplos de 5:</strong> Enteros divisibles exactamente entre 5 (terminan en 0 o 5).</div>
+                    <div class="cat-item"><strong>6. Primos:</strong> Naturales mayores que 1 con exactamente dos divisores: 1 y él mismo (2, 3, 5, 7, 11...).</div>
+                    <div class="cat-item"><strong>7. Compuestos:</strong> Naturales mayores que 1 con más de dos divisores (4, 6, 8, 9, 10, 12...).</div>
+                    <div class="cat-item"><strong>8. Enteros:</strong> Números negativos, el cero y positivos sin parte decimal (ej. -4, 0, 7).</div>
+                    <div class="cat-item"><strong>9. Decimales:</strong> Números con parte decimal distinta de cero (ej. 1.5, 2.75, 4.2).</div>
+                </div>
+            </div>
+            <div class="modal-pie">
+                <button id="btn-entendido" class="btn btn-primario">¡ENTENDIDO!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: ÁREA DE JUEGO -->
+    <section id="pantalla-juego" class="pantalla">
+        <!-- Barra superior de estado (HUD) -->
+        <header class="hud-superior">
+            <div class="hud-grupo">
+                <div class="hud-caja vidas-caja">
+                    <span class="hud-etiqueta">VIDAS</span>
+                    <div id="hud-vidas" class="hud-valor corazones">❤️❤️❤️</div>
+                </div>
+                <div class="hud-caja puntos-caja">
+                    <span class="hud-etiqueta">PUNTOS</span>
+                    <div id="hud-puntos" class="hud-valor">0</div>
+                </div>
+            </div>
+
+            <!-- Panel central de misión activa -->
+            <div class="hud-mision">
+                <div class="mision-superior">
+                    <span id="hud-fase" class="badge-fase">☀️ MAÑANA</span>
+                    <span id="hud-progreso-mision" class="badge-progreso">Misión 1 / 9</span>
+                </div>
+                <div id="hud-mision-titulo" class="mision-titulo">¡ATRAPA LOS NÚMEROS PARES!</div>
+                <div id="hud-mision-pista" class="mision-pista">Divisibles exactamente entre 2</div>
+            </div>
+
+            <div class="hud-grupo">
+                <div class="hud-caja tiempo-caja">
+                    <span class="hud-etiqueta">TIEMPO</span>
+                    <div id="hud-tiempo" class="hud-valor">03:00</div>
+                </div>
+                <div class="hud-controles">
+                    <button id="btn-ayuda-juego" class="btn-icono" title="Diccionario Matemático">❓</button>
+                    <button id="btn-sonido" class="btn-icono" title="Activar/Desactivar Sonido">🔊</button>
+                    <button id="btn-pausa" class="btn-icono" title="Pausar Partida">⏸️</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra de retroalimentación educativa instantánea -->
+        <div id="barra-feedback" class="barra-feedback neutral">
+            <span id="texto-feedback">¡Patrulla los 5 carriles! Usa ⬆ y ⬇ para interceptar los números correctos.</span>
+        </div>
+
+        <!-- Contenedor del Canvas 2D -->
+        <main class="contenedor-canvas">
+            <canvas id="canvas-juego" width="1000" height="520"></canvas>
+
+            <!-- Superposición para transición de 2 segundos entre misiones -->
+            <div id="overlay-transicion" class="overlay oculto">
+                <div class="tarjeta-overlay transicion-card">
+                    <div id="transicion-fase-aviso" class="aviso-fase-nuevo oculto">🌇 ¡CAMBIO DE FASE: TARDE!</div>
+                    <span id="transicion-numero" class="etiqueta-mision">NUEVA MISIÓN (2 de 9)</span>
+                    <h2 id="transicion-titulo">¡BUSCA LOS NÚMEROS PRIMOS!</h2>
+                    <p id="transicion-explicacion">Tienen exactamente dos divisores positivos: el 1 y ellos mismos.</p>
+                    <div class="barra-progreso-transicion">
+                        <div id="progreso-transicion-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Superposición de Pausa General -->
+            <div id="overlay-pausa" class="overlay oculto">
+                <div class="tarjeta-overlay pausa-card">
+                    <h2>⏸️ JUEGO EN PAUSA</h2>
+                    <p>El tiempo y los ciudadanos están detenidos.</p>
+                    <div class="botones-pausa">
+                        <button id="btn-reanudar" class="btn btn-primario">▶ REANUDAR</button>
+                        <button id="btn-reiniciar-pausa" class="btn btn-secundario">🔄 REINICIAR</button>
+                        <button id="btn-salir-inicio" class="btn btn-peligro">🏠 MENÚ PRINCIPAL</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Controles táctiles opcionales para pantallas táctiles o ratón -->
+        <div class="controles-inferiores">
+            <button id="btn-subir" class="btn-carril">⬆ SUBIR CARRIL</button>
+            <span class="ayuda-teclado">Teclado: Flechas <strong>⬆</strong> / <strong>⬇</strong> | Pausa: <strong>P</strong></span>
+            <button id="btn-bajar" class="btn-carril">⬇ BAJAR CARRIL</button>
+        </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADOS FINALES -->
+    <section id="pantalla-resultados" class="pantalla">
+        <div class="tarjeta-principal tarjeta-resultados">
+            <div id="resultado-icono" class="resultado-icono">🏆</div>
+            <h1 id="resultado-titulo">¡TURNO COMPLETADO CON ÉXITO!</h1>
+            <p id="resultado-mensaje" class="resultado-mensaje">
+                ¡Excelente trabajo, Oficial! Otro policía ha llegado para relevarte y continuar protegiendo el banco.
+            </p>
+
+            <div class="resumen-estadisticas">
+                <div class="stat-caja">
+                    <span class="stat-etiqueta">PUNTUACIÓN FINAL</span>
+                    <strong id="res-puntos" class="stat-valor">0</strong>
+                </div>
+                <div class="stat-caja">
+                    <span class="stat-etiqueta">RÉCORD PERSONAL</span>
+                    <strong id="res-record" class="stat-valor destacado">0</strong>
+                </div>
+                <div class="stat-caja">
+                    <span class="stat-etiqueta">TIEMPO JUGADO</span>
+                    <strong id="res-tiempo" class="stat-valor">03:00</strong>
+                </div>
+                <div class="stat-caja">
+                    <span class="stat-etiqueta">FASE ALCANZADA</span>
+                    <strong id="res-fase" class="stat-valor">Noche</strong>
+                </div>
+            </div>
+
+            <div class="resumen-misiones">
+                <h3>📋 Categorías Matemáticas Practicadas (<span id="res-misiones-count">0</span>/9):</h3>
+                <div id="lista-categorias-practicadas" class="chips-categorias"></div>
+            </div>
+
+            <div class="botones-inicio">
+                <button id="btn-volver-jugar" class="btn btn-primario">🔄 VOLVER A JUGAR</button>
+                <button id="btn-volver-menu" class="btn btn-secundario">🏠 PANTALLA DE INICIO</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
